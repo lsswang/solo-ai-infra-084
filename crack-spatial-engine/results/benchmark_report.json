@@ -1,0 +1,489 @@
+{
+  "schema": "crack-spatial-engine-benchmark/v1",
+  "seed": 20261211,
+  "thresholds": {
+    "pass_limit_s": 0.15,
+    "speedup_min": 50.0,
+    "rss_limit_kib": 131072
+  },
+  "machine": {
+    "platform": "linux",
+    "python": "3.11.2",
+    "machine_arch": "aarch64",
+    "cpu_count_system": 8,
+    "pinned_core": 0,
+    "pid": 390,
+    "engine_version": "crack-engine-cpp/1.0 (exact-i128-kdtree)"
+  },
+  "scenario_generate_s": 0.09017950400448171,
+  "workload": {
+    "initial": 40000,
+    "rounds": 8,
+    "added": 15435,
+    "hidden_events": 6996,
+    "stored": 55435,
+    "active_latest": 48439
+  },
+  "build": {
+    "library_load_s": 0.0008862629983923398,
+    "initial_load_and_index_s": 0.012943431000167038,
+    "build_total_s": 0.013829693998559378,
+    "note": "initial_load includes Python->int64 marshalling and the version-0 widest-spread KD-tree build"
+  },
+  "update": {
+    "rounds": [
+      {
+        "round": 1,
+        "adds": 2095,
+        "hides": 1154,
+        "seconds": 0.0077686680015176535
+      },
+      {
+        "round": 2,
+        "adds": 1909,
+        "hides": 717,
+        "seconds": 0.008004830000572838
+      },
+      {
+        "round": 3,
+        "adds": 1545,
+        "hides": 1157,
+        "seconds": 0.007902729994384572
+      },
+      {
+        "round": 4,
+        "adds": 2251,
+        "hides": 647,
+        "seconds": 0.008635719001176767
+      },
+      {
+        "round": 5,
+        "adds": 1825,
+        "hides": 673,
+        "seconds": 0.008558374000131153
+      },
+      {
+        "round": 6,
+        "adds": 2022,
+        "hides": 1002,
+        "seconds": 0.00899760900210822
+      },
+      {
+        "round": 7,
+        "adds": 1936,
+        "hides": 971,
+        "seconds": 0.008785159996477887
+      },
+      {
+        "round": 8,
+        "adds": 1852,
+        "hides": 675,
+        "seconds": 0.008998318000521977
+      }
+    ],
+    "update_total_s": 0.06765140799689107
+  },
+  "engine_stats": {
+    "stored_points": 55435,
+    "active_latest": 48439,
+    "latest_version": 8,
+    "trees_built": 9,
+    "tree_nodes_total": 396995,
+    "batch_calls": 0
+  },
+  "marshal_canonical_12k_s": 0.0018846680031856522,
+  "reference": {
+    "implementation": "pure-python full-table scan, arbitrary-precision ints",
+    "queries": 12000,
+    "active_points_scanned_per_query": 48439,
+    "point_checks_total": 581268000,
+    "seconds": 37.00254740399396,
+    "checks_per_second": 15708864.41016381
+  },
+  "parity_full_batch": {
+    "queries": 12000,
+    "baseline_vs_kdtree_forward": true,
+    "baseline_vs_kdtree_reverse_stride": true,
+    "baseline_vs_cpp_scan": true,
+    "first_mismatch_fwd": null,
+    "first_mismatch_rev": null,
+    "first_mismatch_scan": null
+  },
+  "query_kernel": {
+    "kdtree_forward_contig": {
+      "samples_s": [
+        0.055832282996561844,
+        0.05319122999935644,
+        0.052510089000861626,
+        0.052416908998566214,
+        0.05370401300024241,
+        0.05150980900361901,
+        0.052430106996325776,
+        0.05368779000127688,
+        0.051049614005023614,
+        0.052255080998293124,
+        0.07383906399627449,
+        0.05607472200063057,
+        0.057802598996204324,
+        0.05573083800118184,
+        0.05454133199964417,
+        0.05481007899652468,
+        0.053647159998945426,
+        0.054813745999126695,
+        0.05245431900402764,
+        0.05344242100545671,
+        0.05392732500331476
+      ],
+      "p50_s": 0.05368779000127688,
+      "p95_s": 0.057802598996204324,
+      "min_s": 0.051049614005023614,
+      "max_s": 0.07383906399627449,
+      "batch_queries": 12000,
+      "queries_per_second_p50": 223514.50860083083
+    },
+    "kdtree_reverse_stride": {
+      "samples_s": [
+        0.053981785000360105,
+        0.05651293899427401,
+        0.05399965700053144,
+        0.05389097399893217,
+        0.05395139899337664,
+        0.05651781600317918,
+        0.07098763099929783,
+        0.07639350200042827,
+        0.07805903599364683,
+        0.05855273599445354,
+        0.057648563000839204,
+        0.056099462002748623,
+        0.05593489699822385,
+        0.053365148000011686,
+        0.05378466699767159,
+        0.052867824997520074,
+        0.051846301001205575,
+        0.05289686600008281,
+        0.05241499699332053,
+        0.051943386999482755,
+        0.05173806499806233
+      ],
+      "p50_s": 0.053981785000360105,
+      "p95_s": 0.07639350200042827,
+      "min_s": 0.05173806499806233,
+      "max_s": 0.07805903599364683,
+      "batch_queries": 12000,
+      "queries_per_second_p50": 222297.20636173757
+    },
+    "cpp_full_scan_contrast": {
+      "samples_s": [
+        3.338828656997066,
+        3.3147231769980863,
+        3.3076362220017472
+      ],
+      "p50_s": 3.3147231769980863,
+      "p95_s": 3.336418108997168,
+      "min_s": 3.3076362220017472,
+      "max_s": 3.338828656997066,
+      "batch_queries": 12000,
+      "queries_per_second_p50": 3620.211812338297
+    },
+    "kdtree_vs_scan_p50_speedup": 61.740726837876004,
+    "baseline_vs_kdtree_p50_speedup": 689.2171833318881
+  },
+  "packaged_passes": {
+    "forward": {
+      "records": [
+        {
+          "pass": 1,
+          "total_s": 0.10486723099893425,
+          "marshal_s": 0.0017096209994633682,
+          "ffi_batch_s": 0.053757411005790345,
+          "desk_and_db_s": 0.04940019899368053,
+          "db_path": "/tmp/crack-spatial-bench-dbs/forward_pass1.db",
+          "orders": 12000,
+          "released_slots_consumed": 3959,
+          "audit_rows": 12000,
+          "decision_counts": {
+            "RELEASED": 3959,
+            "DETAIN_REPAIR": 7571,
+            "ISOLATION_REJECT": 283,
+            "CYCLE_HOLD": 187,
+            "QUEUE_PENDING": 0
+          },
+          "total_ms": 104.86723099893425,
+          "marshal_ms": 1.7096209994633682,
+          "ffi_batch_ms": 53.757411005790345,
+          "desk_and_db_ms": 49.40019899368053
+        },
+        {
+          "pass": 2,
+          "total_s": 0.10455426900443854,
+          "marshal_s": 0.001532513000711333,
+          "ffi_batch_s": 0.05416663600044558,
+          "desk_and_db_s": 0.04885512000328163,
+          "db_path": "/tmp/crack-spatial-bench-dbs/forward_pass2.db",
+          "orders": 12000,
+          "released_slots_consumed": 3959,
+          "audit_rows": 12000,
+          "decision_counts": {
+            "RELEASED": 3959,
+            "DETAIN_REPAIR": 7571,
+            "ISOLATION_REJECT": 283,
+            "CYCLE_HOLD": 187,
+            "QUEUE_PENDING": 0
+          },
+          "total_ms": 104.55426900443854,
+          "marshal_ms": 1.532513000711333,
+          "ffi_batch_ms": 54.16663600044558,
+          "desk_and_db_ms": 48.85512000328163
+        },
+        {
+          "pass": 3,
+          "total_s": 0.10429558400210226,
+          "marshal_s": 0.0015290529991034418,
+          "ffi_batch_s": 0.05530124600045383,
+          "desk_and_db_s": 0.04746528500254499,
+          "db_path": "/tmp/crack-spatial-bench-dbs/forward_pass3.db",
+          "orders": 12000,
+          "released_slots_consumed": 3959,
+          "audit_rows": 12000,
+          "decision_counts": {
+            "RELEASED": 3959,
+            "DETAIN_REPAIR": 7571,
+            "ISOLATION_REJECT": 283,
+            "CYCLE_HOLD": 187,
+            "QUEUE_PENDING": 0
+          },
+          "total_ms": 104.29558400210226,
+          "marshal_ms": 1.5290529991034418,
+          "ffi_batch_ms": 55.30124600045383,
+          "desk_and_db_ms": 47.46528500254499
+        },
+        {
+          "pass": 4,
+          "total_s": 0.09795333899819525,
+          "marshal_s": 0.0013848660018993542,
+          "ffi_batch_s": 0.05188725499465363,
+          "desk_and_db_s": 0.044681218001642264,
+          "db_path": "/tmp/crack-spatial-bench-dbs/forward_pass4.db",
+          "orders": 12000,
+          "released_slots_consumed": 3959,
+          "audit_rows": 12000,
+          "decision_counts": {
+            "RELEASED": 3959,
+            "DETAIN_REPAIR": 7571,
+            "ISOLATION_REJECT": 283,
+            "CYCLE_HOLD": 187,
+            "QUEUE_PENDING": 0
+          },
+          "total_ms": 97.95333899819525,
+          "marshal_ms": 1.3848660018993542,
+          "ffi_batch_ms": 51.88725499465363,
+          "desk_and_db_ms": 44.681218001642264
+        },
+        {
+          "pass": 5,
+          "total_s": 0.10288388100161683,
+          "marshal_s": 0.0014964240035624243,
+          "ffi_batch_s": 0.052485339998384006,
+          "desk_and_db_s": 0.0489021169996704,
+          "db_path": "/tmp/crack-spatial-bench-dbs/forward_pass5.db",
+          "orders": 12000,
+          "released_slots_consumed": 3959,
+          "audit_rows": 12000,
+          "decision_counts": {
+            "RELEASED": 3959,
+            "DETAIN_REPAIR": 7571,
+            "ISOLATION_REJECT": 283,
+            "CYCLE_HOLD": 187,
+            "QUEUE_PENDING": 0
+          },
+          "total_ms": 102.88388100161683,
+          "marshal_ms": 1.4964240035624243,
+          "ffi_batch_ms": 52.485339998384006,
+          "desk_and_db_ms": 48.9021169996704
+        }
+      ],
+      "samples_s": [
+        0.10486723099893425,
+        0.10455426900443854,
+        0.10429558400210226,
+        0.09795333899819525,
+        0.10288388100161683
+      ],
+      "p50_s": 0.10429558400210226,
+      "p95_s": 0.10480463860003511,
+      "max_s": 0.10486723099893425,
+      "min_s": 0.09795333899819525,
+      "mean_s": 0.10291086080105742,
+      "median_marshal_s": 0.0015290529991034418,
+      "median_ffi_s": 0.053757411005790345,
+      "median_desk_db_s": 0.04885512000328163
+    },
+    "reverse": {
+      "records": [
+        {
+          "pass": 1,
+          "total_s": 0.10371525100345025,
+          "marshal_s": 0.0014127449976513162,
+          "ffi_batch_s": 0.05307188300503185,
+          "desk_and_db_s": 0.04923062300076708,
+          "db_path": "/tmp/crack-spatial-bench-dbs/reverse_pass1.db",
+          "orders": 12000,
+          "released_slots_consumed": 3959,
+          "audit_rows": 12000,
+          "decision_counts": {
+            "RELEASED": 3959,
+            "DETAIN_REPAIR": 7571,
+            "ISOLATION_REJECT": 283,
+            "CYCLE_HOLD": 187,
+            "QUEUE_PENDING": 0
+          },
+          "total_ms": 103.71525100345025,
+          "marshal_ms": 1.4127449976513162,
+          "ffi_batch_ms": 53.07188300503185,
+          "desk_and_db_ms": 49.23062300076708
+        },
+        {
+          "pass": 2,
+          "total_s": 0.10162178299651714,
+          "marshal_s": 0.0015978130031726323,
+          "ffi_batch_s": 0.054501630998856854,
+          "desk_and_db_s": 0.045522338994487654,
+          "db_path": "/tmp/crack-spatial-bench-dbs/reverse_pass2.db",
+          "orders": 12000,
+          "released_slots_consumed": 3959,
+          "audit_rows": 12000,
+          "decision_counts": {
+            "RELEASED": 3959,
+            "DETAIN_REPAIR": 7571,
+            "ISOLATION_REJECT": 283,
+            "CYCLE_HOLD": 187,
+            "QUEUE_PENDING": 0
+          },
+          "total_ms": 101.62178299651714,
+          "marshal_ms": 1.5978130031726323,
+          "ffi_batch_ms": 54.501630998856854,
+          "desk_and_db_ms": 45.522338994487654
+        },
+        {
+          "pass": 3,
+          "total_s": 0.10209351800585864,
+          "marshal_s": 0.0014218720025382936,
+          "ffi_batch_s": 0.05281934700178681,
+          "desk_and_db_s": 0.04785229900153354,
+          "db_path": "/tmp/crack-spatial-bench-dbs/reverse_pass3.db",
+          "orders": 12000,
+          "released_slots_consumed": 3959,
+          "audit_rows": 12000,
+          "decision_counts": {
+            "RELEASED": 3959,
+            "DETAIN_REPAIR": 7571,
+            "ISOLATION_REJECT": 283,
+            "CYCLE_HOLD": 187,
+            "QUEUE_PENDING": 0
+          },
+          "total_ms": 102.09351800585864,
+          "marshal_ms": 1.4218720025382936,
+          "ffi_batch_ms": 52.81934700178681,
+          "desk_and_db_ms": 47.85229900153354
+        },
+        {
+          "pass": 4,
+          "total_s": 0.10336486699816305,
+          "marshal_s": 0.0014496670046355575,
+          "ffi_batch_s": 0.052713373996084556,
+          "desk_and_db_s": 0.04920182599744294,
+          "db_path": "/tmp/crack-spatial-bench-dbs/reverse_pass4.db",
+          "orders": 12000,
+          "released_slots_consumed": 3959,
+          "audit_rows": 12000,
+          "decision_counts": {
+            "RELEASED": 3959,
+            "DETAIN_REPAIR": 7571,
+            "ISOLATION_REJECT": 283,
+            "CYCLE_HOLD": 187,
+            "QUEUE_PENDING": 0
+          },
+          "total_ms": 103.36486699816305,
+          "marshal_ms": 1.4496670046355575,
+          "ffi_batch_ms": 52.713373996084556,
+          "desk_and_db_ms": 49.20182599744294
+        },
+        {
+          "pass": 5,
+          "total_s": 0.10359027500089724,
+          "marshal_s": 0.0014304139986052178,
+          "ffi_batch_s": 0.053336172000854276,
+          "desk_and_db_s": 0.04882368900143774,
+          "db_path": "/tmp/crack-spatial-bench-dbs/reverse_pass5.db",
+          "orders": 12000,
+          "released_slots_consumed": 3959,
+          "audit_rows": 12000,
+          "decision_counts": {
+            "RELEASED": 3959,
+            "DETAIN_REPAIR": 7571,
+            "ISOLATION_REJECT": 283,
+            "CYCLE_HOLD": 187,
+            "QUEUE_PENDING": 0
+          },
+          "total_ms": 103.59027500089724,
+          "marshal_ms": 1.4304139986052178,
+          "ffi_batch_ms": 53.336172000854276,
+          "desk_and_db_ms": 48.82368900143774
+        }
+      ],
+      "samples_s": [
+        0.10371525100345025,
+        0.10162178299651714,
+        0.10209351800585864,
+        0.10336486699816305,
+        0.10359027500089724
+      ],
+      "p50_s": 0.10336486699816305,
+      "p95_s": 0.10369025580293964,
+      "max_s": 0.10371525100345025,
+      "min_s": 0.10162178299651714,
+      "mean_s": 0.10287713880097726,
+      "median_marshal_s": 0.0014304139986052178,
+      "median_ffi_s": 0.05307188300503185,
+      "median_desk_db_s": 0.04882368900143774
+    }
+  },
+  "db_integrity": {
+    "db": "/tmp/crack-spatial-bench-dbs/forward_pass5.db",
+    "db_dir": "/tmp/crack-spatial-bench-dbs",
+    "orders": 12000,
+    "audit_rows": 12000,
+    "trigger_blocks_update": true,
+    "evidence_copy": "results/bench_dbs/probe_forward_pass5.db"
+  },
+  "memory": {
+    "ru_maxrss_kib": 69040,
+    "ru_maxrss_mib": 67.42,
+    "limit_kib": 131072,
+    "ok": true
+  },
+  "speedup_vs_python_reference": {
+    "forward": {
+      "baseline_s": 37.00254740399396,
+      "packaged_p50_s": 0.10429558400210226,
+      "packaged_worst_s": 0.10486723099893425,
+      "speedup_vs_p50": 354.7853704261161,
+      "speedup_vs_worst_pass": 352.85138218601395
+    },
+    "reverse": {
+      "baseline_s": 37.00254740399396,
+      "packaged_p50_s": 0.10336486699816305,
+      "packaged_worst_s": 0.10371525100345025,
+      "speedup_vs_p50": 357.9799256613134,
+      "speedup_vs_worst_pass": 356.7705525078757
+    }
+  },
+  "verdict": {
+    "parity_full_batch_ok": true,
+    "all_passes_within_0p15s": true,
+    "speedup_ge_50_both_layouts": true,
+    "rss_within_128mib": true,
+    "ledger_integrity_ok": true,
+    "overall_pass": true
+  }
+}

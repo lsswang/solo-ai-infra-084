@@ -1,0 +1,24 @@
+# Native build artifacts
+build/
+
+# Python cache
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Generated benchmark ledgers and logs (reports json/md are kept as evidence)
+results/bench_dbs/
+results/chain_demo/
+results/*.db
+results/*.db-wal
+results/*.db-shm
+results/*.journal
+results/*.log
+
+# OS/editor
+.DS_Store
+*.swp
+
+# pytest cache
+.pytest_cache/
